@@ -1,0 +1,321 @@
+/* Slider container principal */
+.slider {
+    margin: 0 auto;
+    margin-top: 20px;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden; /* Esconde o que ultrapassa a área do slider */
+}
+
+/* Container das slides, que tem largura 4x maior que o slider para acomodar 4 imagens */
+.slides {
+    width: 400%;
+    height: 640px;
+    display: flex; /* Alinha as imagens horizontalmente */
+    transition: 2s; /* Animação suave ao trocar slides */
+}
+
+/* Esconde os inputs radio do slider */
+.slider input {
+    display: none; 
+}
+
+/* Cada imagem do slide ocupa 25% do container .slides (1/4 da largura) */
+.slide-image {
+    width: 25%;
+    position: relative; /* Referência para elementos filhos com position absolute */
+}
+
+.slide-image img {
+    width: 1280px;
+    height: 720px;
+}
+
+/* Imagem principal com máscara de gradiente para efeito visual */
+.hero-image {
+    opacity: 65%;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 80%);
+}
+
+/* Logo do de anime em destaque */
+.hero-logo {
+    cursor: pointer;
+    width: 15%;
+    position: relative; /* Para permitir deslocamento com margin sem sair do fluxo e descrição do anime conseguir se sobresair */
+    margin-top: -600px; /* Desloca para cima */
+    margin-left: 20px;
+}
+
+.hero-logo img {
+    max-width: 250px;
+    width: 200%;
+    height: auto;
+}
+
+/* Etiqueta de idade - posicionada absolutamente dentro da slide-image */
+.age{
+    position: absolute; /* Posiciona em relação ao container slide-image */
+    text-align: center;
+    background-color: white;
+    width: 5%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* Cor azul para idade 10+ */
+.age-10 {
+    background-color: #2171a6;
+}
+
+/* Cor vermelha para idade 16+ */
+.age-16{
+    background-color: red;
+}
+
+.genre {
+    margin-left: 30px;
+}
+
+/* Descrição do anime, posicionada absolutamente */
+.anime-desc {
+    display: flex;
+    flex-direction: column;
+    position: absolute; /* Posicionado dentro do slide-image */
+    width: 470px;
+    margin-left: 40px;
+    font-size: 1.0rem;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: justify;
+}
+
+.watch-button {
+    width: 250px;
+}
+/* Navegação manual dos slides - botões para trocar slide */
+.manual-navigation {
+    position: relative; /* Posiciona sobre o slider */
+    width: 1280px;
+    margin-top: -40px; /* Ajusta posição vertical */
+    display: flex;
+    justify-content: center; /* Centraliza os botões */
+}
+
+/* Estilo dos botões manuais */
+.manual-btn {
+    border: 2px solid white;
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 1s; /* Transição suave */
+}
+
+/* Espaçamento entre os botões, exceto o último */
+.manual-btn:not(:last-child){
+    margin-right: 40px;
+}
+
+/* Efeito hover para botões manuais */
+.manual-btn:hover{
+    background-color: white;
+}
+
+/* Mudança de margem para mover as slides conforme o input radio selecionado */
+#radio1:checked ~ .slides {
+    margin-left: 0;
+}
+
+#radio2:checked ~ .slides {
+    margin-left: -100%;
+}
+
+#radio3:checked ~ .slides {
+    margin-left: -200%;
+}
+
+#radio4:checked ~ .slides {
+    margin-left: -300%;
+}
+
+/* Navegação automática - indicadores do slider */
+.navigation-auto div {
+    border: 2px solid violet;
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.navigation-auto {
+    position: absolute; /* Posiciona sobre o slider */
+    width: 1280px;
+    margin-top: -40px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Espaçamento entre os indicadores automáticos */
+/* Botões espaçados entre si, mas o Último não ganha margem a direita - evitando*/
+.navigation-auto div:not(:last-child){
+    margin-right: 40px;
+}
+
+/* Indicador ativo recebe fundo violeta conforme o radio checado */
+#radio1:checked ~ .navigation-auto .auto-btn1 {
+  background-color: violet;
+}
+
+#radio2:checked ~ .navigation-auto .auto-btn2 {
+  background-color: violet;
+}
+
+#radio3:checked ~ .navigation-auto .auto-btn3 {
+  background-color: violet;
+}
+
+#radio4:checked ~ .navigation-auto .auto-btn4 {
+  background-color: violet;
+}
+
+
+
+
+/* Seção recomendados */
+.recommended-section {
+    display: block;
+    margin: 0 auto;
+    overflow: hidden;
+    width: 1280px;
+    margin-top: -30px;
+    
+}
+
+.recommended-label {
+    display: flex;
+    background-color: rgb(169, 89, 243);
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    height: 30px;
+    width: 140px;
+}
+
+.r-label-container {
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 0.8rem;
+}
+
+/* Lista horizontal de animes recomendados */
+.anime-list {
+  display: flex;
+  overflow-x: auto;
+  width: 1280px;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.anime-list::-webkit-scrollbar {
+  height: 8px;
+}
+.anime-list::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+/* Cartões de animes recomendados */
+.anime-card {
+    width: 200px;
+    height: 400px;
+    transition: transform 0.3s ease;
+}
+
+
+.audio {
+    margin-top: -20px;
+    display: flex;
+    font-size: 0.7rem;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* Imagem dos animes recomendados */
+.anime-image {
+    object-fit: cover;
+    cursor: pointer;
+    width: 200px;
+    height: 300px;
+    transition: transform 0.3s ease;  
+}
+
+/* Zoom suave na imagem ao passar o mouse */
+.anime-card:hover .anime-image {
+  transform: scale(1.05);
+}
+
+
+
+
+
+
+
+/* Seção Últimos Lançamentos */
+.releases-section {
+    display: block;
+    margin: 0 auto;
+    width: 1280px;
+    margin-top: 60px;
+}
+
+.releases-label{
+    display: flex;
+    background-color: rgb(169, 89, 243);
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    height: 30px;
+    width: 170px;
+}
+
+.rl-label-container {
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 0.7rem;
+}
+
+/* Lista horizontal de lançamentos */
+.releases-list {
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  gap: 40px;
+  align-items: flex-start;
+  margin-top: 30px;
+}
+
+/* Cartões dos últimos lançamentos */
+.rl-anime-card {
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    height: 400px;
+}
+
+/* Imagem dos lançamentos */
+.rl-anime-image {
+    object-fit: cover;
+    cursor: pointer;
+    width: 200px;
+    height: 300px;
+    transition: transform 0.3s ease;
+}
+
+/* Zoom maior na imagem do lançamento ao passar o mouse */
+.rl-anime-card:hover .rl-anime-image {
+  transform: scale(1.1);
+}
+
+/* Título do anime */
+.anime-title {
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.8rem;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}

@@ -1,0 +1,48 @@
+.main {
+    display: flex;
+    margin-top: 70px;
+    gap: 80px;
+}
+
+.animeCard {
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+}
+
+.animeDesc {
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.animeEPS {
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.buttonEP {
+    text-align: left;
+    font-size: 1.5rem;
+    width: 700px;
+}
+
+.animeCard img {
+    width: 400px;
+}
+
+.sinopse {
+    text-align: justify;
+    width: 400px;
+}
+
+.genDate  {
+    display: flex;
+    gap: 50px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
